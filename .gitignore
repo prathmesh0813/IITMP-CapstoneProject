@@ -1,0 +1,45 @@
+# AI agent / workspace tooling customizations
+.agents/
+.agent/
+_agents/
+_agent/
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+*$py.class
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Virtual environments & local env files
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Test, lint & IDE caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+
+# OS noise files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# MLflow, CatBoost & generated experiment outputs
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+catboost_info/
+artifacts/
+data/processed/

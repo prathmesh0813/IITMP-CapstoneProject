@@ -1,0 +1,47 @@
+project_name: gfs-shipment-delay
+experiment_name: gfs-shipment-delay
+random_seed: 42
+
+paths:
+  raw_features: data/raw/GFS_Project_Horizon.csv
+  raw_labels: data/raw/delay_labels.csv
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+  mlflow_tracking_uri: sqlite:///mlflow.db
+
+split:
+  date_column: shipment_date
+  id_column: shipment_id
+  target_column: delay_flag
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+audit:
+  leakage_columns:
+    - penalty_cost
+    - complaint_flag
+    - customer_satisfaction_score
+  identifier_columns:
+    - shipment_id
+    - supplier_internal_code
+    - warehouse_manager_id
+  non_predictive_columns:
+    - shipment_color_code
+    - routing_template_version
+    - operational_cluster_id
+
+modeling:
+  models:
+    - dummy
+    - logistic_regression
+    - decision_tree
+    - random_forest
+    - extra_trees
+    - xgboost
+    - lightgbm
+    - catboost
+  threshold_strategy: f1
+  shap_sample_size: 500
+  registered_model_name: gfs-shipment-delay-champion
+  champion_alias: champion
